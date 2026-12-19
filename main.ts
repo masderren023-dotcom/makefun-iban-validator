@@ -23,8 +23,9 @@ for (let i = 0; i < lines.length; i++) {
   }
   let rem = 0;
   if (ok) {
-    for (let k = 0; k < s.length && ok; k++) {
-      const ch = s.charCodeAt(k < s.length - 4 ? k + 4 : k - (s.length - 4));
+    const len = s.length, cut = len - 4;
+    for (let k = 0; k < len && ok; k++) {
+      const ch = s.charCodeAt(k < cut ? k + 4 : k - cut);
       if (ch >= 48 && ch <= 57) rem = (rem * 10 + ch - 48) % 97;
       else if (ch >= 65 && ch <= 90) rem = (rem * 100 + ch - 55) % 97;
       else ok = false;
